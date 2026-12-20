@@ -59,12 +59,20 @@ public:
                                int32_t* out_ids, float* out_probs, int32_t* tok_dst, int32_t* m_out,
                                int j, float* m_prob, void* stream0) const;
     void materialize_logits(float* head_logits_dev0, int T, void* stream0) const;
+#ifdef STRATA_RTX30_CUDA
+    /// Lazily build exact bit-plane LM head after expert residency is known (only if >= min_free_bytes VRAM free).
+    bool ensure_bitplane(uint64_t min_free_bytes = 2048ull << 20) const;
+#endif  // STRATA_RTX30_CUDA
 
 private:
     void* weights_ = nullptr;
     void* host_ = nullptr;   // the pinned host buffer weights_ aliases when the head did not fit in VRAM
     void* scratch_ = nullptr;
+#ifdef STRATA_RTX30_CUDA
+    mutable strata::kernels::BitplaneHeadHandle* bitplane_ = nullptr;
+#else  // not STRATA_RTX30_CUDA: the base text
     strata::kernels::BitplaneHeadHandle* bitplane_ = nullptr;
+#endif  // STRATA_RTX30_CUDA
     uint64_t bytes_ = 0;
     int n_in_ = 0, n_out_ = 0;
     int type_ = -1;

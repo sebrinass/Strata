@@ -2454,7 +2454,7 @@ bool Ep2Decode::init_decode_state(SessionState& ss0, std::string& err) {
         uint64_t qsa_total = 0;
         for (int64_t qi = 0; qi < nQ; ++qi) {
             qsa_total = (qsa_total + kAlign - 1) & ~(kAlign - 1);
-            qsa_total += qsa_state_bytes(g_half_, ss0.max_cells, own_rope0 && qi == 0, 0, !share_idx0);
+            qsa_total += qsa_state_bytes(g_half_, ss0.max_cells, own_rope0 && qi == 0, 0, false, true, !share_idx0);
         }
         if (!ck(cudaMalloc(&r_[rk].qsa_arena, (size_t) qsa_total), "qsa_arena", err) ||
             !ck(cudaMemset(r_[rk].qsa_arena, 0, (size_t) qsa_total), "zero qsa_arena", err))
@@ -2471,7 +2471,7 @@ bool Ep2Decode::init_decode_state(SessionState& ss0, std::string& err) {
             const uint64_t used = qsa_state_init(g_half_, ss0.max_cells,
                                                  static_cast<uint8_t*>(r_[rk].qsa_arena) + qoff,
                                                  r_[rk].qsa_states[(size_t) qi],
-                                                 share_rope, 0, share_idx);
+                                                 share_rope, 0, nullptr, nullptr, -1, share_idx);
             if (used == 0 || qoff + used > qsa_total) {
                 err = "ep2: qsa_state_init failed on GPU" + std::to_string(r_[rk].dev) +
                       " layer " + std::to_string(qi);
