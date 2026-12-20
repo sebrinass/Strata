@@ -80,16 +80,6 @@ private:
         void* packed = nullptr;
         uint64_t bytes = 0;
         uint64_t alloc_b = 0;
-    };
-    std::vector<void*> weights_;
-    std::vector<const void*> packed_keys_;   // GGUF-layout pointers registered with STRATA_Q8_PACKED=1
-    struct OwnedMatrix {
-        std::string name;
-        WeightRef* ref = nullptr;
-        void* data = nullptr;
-        void* packed = nullptr;
-        uint64_t bytes = 0;
-        uint64_t alloc_b = 0;
         /// The bytes are individually cudaMalloc'd.  False when they live in the dense arena
         /// (STRATA_NATIVE_DENSE_ARENA=1): those are released with the arena, never one by one.
         bool owns_data = false;
