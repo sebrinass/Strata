@@ -9041,9 +9041,6 @@ int main(int argc, char** argv) {
         }
         strata::core::qsa_set_kv_external(ep2_split_ss0_kv);
 #endif
-        if (cudaMalloc(&sbuf, strata::core::session_bytes(g, o.max_context, K, 0, hi0)) != cudaSuccess) {
-            strata::core::qsa_set_kv_external(false);
-
         // S10 Shared Paged KV Pool (#9057): opt-in STRATA_SHARED_KV_POOL=1 shares one physical paged KV arena
         // per GPU stage across main_ss and all --batch slots (0-ULP paged indirection + CoW prefix sharing).
         // Under STRATA_KQP_R9700 (32 GiB) with --batch >= 4, default ON (unless explicitly set to 0)

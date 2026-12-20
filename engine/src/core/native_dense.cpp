@@ -414,7 +414,6 @@ uint64_t NativeDense::release_matrices(const std::set<std::string>& names, Weigh
     if (alloc_freed) *alloc_freed = freed_alloc;
     return freed_payload;
 }
-}
 
 uint64_t NativeDense::bytes_in(int64_t lo, int64_t hi) const {
     uint64_t n = 0;
