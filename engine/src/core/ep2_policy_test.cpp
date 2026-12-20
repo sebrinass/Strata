@@ -1,5 +1,7 @@
 #include "strata/core/ep2_policy.hpp"
 
+#include <cstddef>
+
 #include <cstdio>
 #include <cstdlib>
 #include <set>
@@ -679,7 +681,7 @@ int main() {
             for (int rk = 0; rk < 2; ++rk) {
                 for (const auto& rg : *rgs[rk]) {
                     const size_t base = (size_t) rg.first * C;
-                    rk_buf[rk].insert(rk_buf[rk].end(), full.begin() + (ptrdiff_t) base,
+                    rk_buf[rk].insert(rk_buf[rk].end(), full.begin() + (std::ptrdiff_t) base,
                                       full.begin() + (ptrdiff_t) (base + (size_t) rg.second * C));
                 }
             }
