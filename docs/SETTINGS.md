@@ -10,7 +10,7 @@ debugging and are kept in `terminal/data/settings-register.json`.
 A number or a word is set like any environment variable, for example `STRATA_KVA=1`. In the Terminal, `strata launch --set NAME=value`
 puts it in the model's run configuration.
 
-## Switches you can turn on (798)
+## Switches you can turn on (817)
 
 Off unless you set them. The last column says where each one is described.
 
@@ -112,6 +112,24 @@ Off unless you set them. The last column says where each one is described.
 | `STRATA_DUMP_FIRST_LOGITS` | on / off | NVIDIA and AMD, Intel Arc | [DGX_SPARK_LINUX.md](DGX_SPARK_LINUX.md) |
 | `STRATA_DUMP_MOE_INPUT` | text | NVIDIA and AMD | [NVFP4.md](NVFP4.md) |
 | `STRATA_EMBED_VRAM` | on / off | NVIDIA and AMD | [DETAILS.md](DETAILS.md) |
+| `STRATA_EP2` | text | NVIDIA and AMD | - |
+| `STRATA_EP2_ADAPT` | text | NVIDIA and AMD | - |
+| `STRATA_EP2_ADAPT_DECAY` | text | NVIDIA and AMD | - |
+| `STRATA_EP2_ADAPT_EVERY` | text | NVIDIA and AMD | - |
+| `STRATA_EP2_ADAPT_MIN_GAIN` | text | NVIDIA and AMD | - |
+| `STRATA_EP2_ADAPT_SWAPS` | text | NVIDIA and AMD | - |
+| `STRATA_EP2_CARD_COST` | on / off | NVIDIA and AMD | - |
+| `STRATA_EP2_CHECK` | text | NVIDIA and AMD | - |
+| `STRATA_EP2_HC_FAST` | text | NVIDIA and AMD | - |
+| `STRATA_EP2_HC_SPLIT` | text | NVIDIA and AMD | - |
+| `STRATA_EP2_HOST_MBOX` | on / off | NVIDIA and AMD | - |
+| `STRATA_EP2_KEEP_NATIVE` | text | NVIDIA and AMD | - |
+| `STRATA_EP2_MTP_SPLIT_REDUCE` | text | NVIDIA and AMD | - |
+| `STRATA_EP2_PROBE_FAIL` | on / off | NVIDIA and AMD | - |
+| `STRATA_EP2_PROFILE` | text | NVIDIA and AMD | - |
+| `STRATA_EP2_PROFILE_EVERY` | text | NVIDIA and AMD | - |
+| `STRATA_EP2_STAMPS` | text | NVIDIA and AMD | - |
+| `STRATA_EP2_STAMPS_EVERY` | text | NVIDIA and AMD | - |
 | `STRATA_EP_MIRROR` | on / off | Intel Arc | [INTEL.md](INTEL.md) |
 | `STRATA_EP_PREFILL_PUSH` | on / off | Intel Arc | [INTEL.md](INTEL.md) |
 | `STRATA_EP_PREFILL_REDUCE` | on / off | Intel Arc | [INTEL.md](INTEL.md) |
@@ -758,6 +776,7 @@ Off unless you set them. The last column says where each one is described.
 | `STRATA_SPEC_WATCH` | number | NVIDIA and AMD | [release-notes-0.2.2.md](release-notes-0.2.2.md) |
 | `STRATA_SPIN_MAX` | number | Intel Arc | - |
 | `STRATA_SPLIT_COMMIT_ASYNC` | on / off | NVIDIA and AMD | - |
+| `STRATA_SPLIT_DEVICE_HITS` | number | NVIDIA and AMD | - |
 | `STRATA_SPLIT_DFLASH2` | number | NVIDIA and AMD | - |
 | `STRATA_SPLIT_HEADROOM` | number | Intel Arc | [INTEL_ARC.md](INTEL_ARC.md) |
 | `STRATA_SPLIT_HEADROOM_TOL` | number | Intel Arc | [INTEL_ARC.md](INTEL_ARC.md) |

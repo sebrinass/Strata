@@ -780,7 +780,7 @@ bool qsa_kv_rot_configured() {
 }
 
 uint64_t qsa_state_bytes(const ModelGeometry& g, int64_t max_cells, bool with_rope, int64_t ring_cells, bool external_kv_pool,
-                         bool with_page_table, bool external_idx_pool, bool with_indexer) {
+                         bool with_page_table, bool external_idx_pool, bool with_indexer, bool with_idx_pooled) {
     // The SYCL arena shares KV pages but keeps the index local to each slot.
     if (external_idx_pool) {
         std::fprintf(stderr, "qsa_state_bytes: shared index storage is not available on SYCL\n");
@@ -806,7 +806,8 @@ uint64_t qsa_state_bytes(const ModelGeometry& g, int64_t max_cells, bool with_ro
 
 uint64_t qsa_state_init(const ModelGeometry& g, int64_t max_cells, void* base, QsaState& st,
                         const QsaState* share_rope, int64_t ring_cells, const std::shared_ptr<SharedKvArena>& shared_arena,
-                        std::shared_ptr<SharedKvBinding>* shared_binding, int32_t shared_layer_idx, bool with_indexer) {
+                        std::shared_ptr<SharedKvBinding>* shared_binding, int32_t shared_layer_idx, bool with_indexer,
+                        const QsaState* share_idx_pooled) {
     const QsaShapes s = qsa_shapes(g);
     const KvPlan p = kv_plan(s, max_cells, ring_cells, with_indexer);
     const int64_t pages = p.pages;
