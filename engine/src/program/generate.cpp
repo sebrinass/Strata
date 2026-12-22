@@ -17917,10 +17917,12 @@ int main(int argc, char** argv) {
             ver_max_t = std::min(ver_max_t, ep2.max_t());
         }
 #endif
-        if (!ver.init(wt, g, ss, vh, native_head.loaded() || prefill_head_alias_bound ? &native_head : nullptr,
-                      ver_max_t, err) ||
-            (use_mtp && !prefill_head_alias_bound && !mtp.bind(last_st && !mtp_first ? last_st->wt : wt, last_st ? &last_st->head : &native_head,
-                                  pipe ? pl_mtp_R : ver.final_R_all(), err))) {
+        // EP2: the standard verifier is not used (the EP2 decode path is), so its init must stay behind the
+        // ep2_skip_ver guard - EP2 has no "profile-filled VRAM expert tier" for it to require.  Upstream v0.2.37
+        // restructured this call (the MTP bind moved into the same condition); the merge dropped EP2's guard.
+        if (!ep2_skip_ver &&
+            !ver.init(wt, g, ss, vh, native_head.loaded() || prefill_head_alias_bound ? &native_head : nullptr,
+                      ver_max_t, err)) {
             std::fprintf(stderr, "strata serve: %s\n", err.c_str());
             return 1;
         }
