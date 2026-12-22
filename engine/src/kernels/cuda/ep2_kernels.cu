@@ -113,6 +113,7 @@ ep2_allreduce_f32_kernel(float* __restrict__ x, int n_floats, float* __restrict_
             if (spin_ns != nullptr) *spin_ns += w_ns;
             if constexpr (Stamped) stamp_out[1] = w_ns;
         }
+        __threadfence_system();
     }
     __syncthreads();
     if (s_err != 0) return;
@@ -315,6 +316,7 @@ ep2_head_wait_merge_done_kernel(const float* __restrict__ v0, const int32_t* __r
             if (spin_ns != nullptr) *spin_ns += w_ns;
             if constexpr (Stamped) stamp_out[1] = w_ns;
         }
+        __threadfence_system();
     }
     __syncthreads();
     if (s_err == 0 && tid < n_tok) {
