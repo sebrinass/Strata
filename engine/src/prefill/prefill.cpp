@@ -6970,7 +6970,7 @@ bool Prefill::run_impl(const int64_t* tokens, int64_t n, int64_t pos0, std::stri
                         }
                         if (st.kv_q4)
                             strata::kernels::kv_append_q4(st.k_q4, st.v_q4, st.page_table, p0, T, m.Kc, m.Vc, s, m.cs,
-                                                          host_w, staged ? &m.stage : nullptr, 0, st.storage);
+                                                          host_w, staged ? &m.stage : nullptr);
                         else
                             kv_append(m.Kc, kv_cat_done ? (m.Kc + kKvW) : m.Vc, T, p0, st.page_table, s.page_size,
                                       st.kv_int8 ? nullptr : st.k_pool, st.kv_int8 ? nullptr : st.v_pool,
@@ -11880,7 +11880,7 @@ bool Prefill::run_suffix_batch(const std::vector<Seg>& segs, std::string& err) {
                         }
                         if (st.kv_q4)
                             strata::kernels::kv_append_q4(st.k_q4, st.v_q4, st.page_table, sl.pos0, sl.n, m.Kc, m.Vc, s, cs,
-                                                          host_w, staged ? &m.stage : nullptr, 0, st.storage);
+                                                          host_w, staged ? &m.stage : nullptr);
                         else
                             kv_append(m.Kc, m.Vc, sl.n, sl.pos0, st.page_table, s.page_size,
                                       st.kv_int8 ? nullptr : st.k_pool, st.kv_int8 ? nullptr : st.v_pool,
@@ -13263,7 +13263,7 @@ bool Prefill::lm_run(const std::vector<Seg>& segs, int depth, const std::vector<
                                 }
                                 if (st.kv_q4)
                                     strata::kernels::kv_append_q4(st.k_q4, st.v_q4, st.page_table, p0, T, m.Kc, m.Vc, s, cs,
-                                                                  host_w, staged ? &m.stage : nullptr, 0, st.storage);
+                                                                  host_w, staged ? &m.stage : nullptr);
                                 else
                                     kv_append(m.Kc, m.Vc, T, p0, st.page_table, s.page_size, st.kv_int8 ? nullptr : st.k_pool,
                                               st.kv_int8 ? nullptr : st.v_pool, st.k_q, st.v_q, st.k_scale, st.v_scale, cs,
